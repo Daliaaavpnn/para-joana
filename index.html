@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Joana💘</title>
+  <style>
+    :root {
+      --bg: #fff5f7;
+      --card: #ffffff;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --text: #27272a;
+      --muted: #71717a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #ffe4e6, var(--bg) 60%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .envelope-screen {
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-screen:hover { transform: scale(1.03); }
+
+    .envelope {
+      width: 240px;
+      height: 155px;
+      margin: 0 auto 18px;
+      background: #fb7185;
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(225, 29, 72, 0.22);
+      overflow: hidden;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 48%, #f43f5e 49%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+    }
+
+    .heart-seal {
+      position: relative;
+      z-index: 2;
+      top: 56px;
+      display: inline-flex;
+      width: 46px;
+      height: 46px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--accent);
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .letter-card {
+      display: none;
+      width: 100%;
+      max-width: 620px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      animation: fadeUp 0.5s ease;
+    }
+
+    .letter-card.open { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .music-box {
+      background: var(--accent-soft);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 22px;
+    }
+
+    .music-box iframe {
+      width: 100%;
+      height: 120px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .letter-body {
+      line-height: 1.7;
+      white-space: pre-line;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .proposal {
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px dashed #fecdd3;
+      position: relative;
+      min-height: 130px;
+    }
+
+    .proposal h2 {
+      margin: 10px 0 18px;
+      font-size: 1.45rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #btnYes {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+    }
+
+    #btnNo {
+      background: #f4f4f5;
+      color: var(--text);
+      position: relative;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #fff1f2;
+      color: #9f1239;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope-screen" id="envelopeScreen" onclick="openLetter()">
+    <div class="envelope">
+      <div class="heart-seal">♥</div>
+    </div>
+    <strong>Para Joana💘</strong>
+    <p class="subtitle">Toca el sobre para abrirlo</p>
+  </div>
+
+  <main class="letter-card" id="letterCard">
+    <h1>Hola, Joana💘</h1>
+    <p class="subtitle">Dale play a la canción antes de leer</p>
+
+    <div class="music-box">
+      <iframe
+        src="https://www.youtube.com/embed/K1OM3q2BMxc?rel=0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        title="Canción para Joana">
+      </iframe>
+    </div>
+
+    <div class="letter-body">
+Desde hace tiempo quería decirte algo sin prisas. Me encanta cómo eres, los momentos que hemos compartido y lo tranquilo que se siente estar contigo.
+
+No sé si todo salga perfecto, pero sí sé que quiero elegirte hoy y todos los días. — Dalia
+    </div>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600" alt="Detalle romántico" />
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600" alt="Momento juntos" />
+    </div>
+
+    <section class="proposal" id="proposalSection">
+      <h2>¿Quieres ser mi pareja?</h2>
+      <div class="actions">
+        <button id="btnYes" type="button" onclick="acceptProposal()">Sí, acepto</button>
+        <button id="btnNo" type="button" onmouseover="dodgeNo()" ontouchstart="dodgeNo()">No</button>
+      </div>
+      <div class="result" id="resultBox">
+        Te amo amor eres lo mejor — Dalia
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let yesScale = 1;
+
+    function openLetter() {
+      document.getElementById("envelopeScreen").style.display = "none";
+      document.getElementById("letterCard").classList.add("open");
+    }
+
+    function dodgeNo() {
+      const btnNo = document.getElementById("btnNo");
+      const btnYes = document.getElementById("btnYes");
+      const section = document.getElementById("proposalSection");
+
+      const maxX = Math.max(40, section.clientWidth - btnNo.offsetWidth - 20);
+      const maxY = 90;
+
+      const randomX = Math.floor(Math.random() * maxX) - maxX / 2;
+      const randomY = Math.floor(Math.random() * maxY) - 10;
+
+      btnNo.style.position = "relative";
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+      yesScale = Math.min(1.45, yesScale + 0.08);
+      btnYes.style.transform = `scale(${yesScale})`;
+    }
+
+    function acceptProposal() {
+      document.getElementById("btnNo").style.display = "none";
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script>
+</body>
+</html>
